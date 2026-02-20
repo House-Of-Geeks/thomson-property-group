@@ -1,26 +1,43 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: #07BAD1;
+  --color-primary-dark: #069ab0;
+  --color-purple: #9A65A8;
+  --color-purple-dark: #7d5189;
+  --color-grey: #9B9898;
+  --color-grey-light: #f5f5f5;
+  --color-grey-dark: #6b6969;
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
+}
+
+/* Video hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(7, 186, 209, 0.85) 0%,
+    rgba(154, 101, 168, 0.75) 100%
+  );
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #07BAD1, #9A65A8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
